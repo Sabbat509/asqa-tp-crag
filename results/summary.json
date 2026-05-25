@@ -1,0 +1,54 @@
+{
+  "count": 948,
+  "config": {
+    "dataset": "asqa",
+    "source": "google-research/language/language/asqa + gs://gresearch/ASQA/data/ASQA.json",
+    "split": "dev",
+    "rag": "topic_partitioned_crag",
+    "retrieval_scope": "fullwiki_topic_partition_with_fullwiki_fallback",
+    "index_dir": "result/crag_topic_rag/topic_index",
+    "topic_info": "result/crag_topic_rag/topic_partition/topic_info_40.csv",
+    "top_k": 5,
+    "fallback_top_k": 5,
+    "router_top_topics": 5,
+    "upper_threshold": 0.6,
+    "lower_threshold": 0.45,
+    "decompose_mode": "selection",
+    "internal_top_n": 3,
+    "external_top_n": 5,
+    "model_name": "gemma2:2b",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "index_manifest": {
+      "chunk_count": 2325373,
+      "embedding_model": "all-MiniLM-L6-v2",
+      "index_type": null,
+      "topic_aware": null,
+      "topic_assigned_chunk_count": 2325373
+    },
+    "metrics": [
+      "R-L",
+      "Faith.",
+      "Rel.",
+      "G-Sem",
+      "EM/DR",
+      "Tok"
+    ],
+    "em_dr_note": "EM/DR is reported as STR-EM/DR. DR uses official sqrt(rougeLsum * QA-F1) form with QA-F1 approximated from short-answer presence/F1 because the heavyweight RoBERTa QA stage was not run."
+  },
+  "metrics": {
+    "R-L": 32.675604704710345,
+    "Faith.": 65.60654008438819,
+    "Rel.": 58.159282700421954,
+    "G-Sem": 48.697257383966246,
+    "STR-EM": 20.996835443037977,
+    "QA-F1-proxy": 21.78594818573009,
+    "DR": 26.680873880632507,
+    "EM/DR": "21.00/26.68",
+    "Tok": 81.84071729957806
+  },
+  "crag": {
+    "correct": 276,
+    "ambiguous": 345,
+    "incorrect": 327
+  }
+}
